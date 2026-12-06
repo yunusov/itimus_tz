@@ -52,7 +52,7 @@ var
 begin
   if Trim(leTypeName.Text) = '' then
   begin
-    MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', mtWarning, [mbOK], 0);
+    MessageDlg('Введите значение типа контакта!', mtWarning, [mbOK], 0);
     Exit;
   end;
 
@@ -72,11 +72,11 @@ begin
     except
       on E: EIBNativeException do begin
         if E.Message.Contains('_UNIQUE') then
-           errmsg := 'пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!'#13#10#13#10;
-        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: ' + errmsg + E.Message, mtError, [mbOK], 0);
+           errmsg := 'Тип с таким именем уже существует!'#13#10#13#10;
+        MessageDlg('Ошибка добавления типа контакта: ' + errmsg + E.Message, mtError, [mbOK], 0);
       end;
       on E: Exception do
-        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: ' + E.Message, mtError, [mbOK], 0);
+        MessageDlg('Ошибка добавления типа контакта: ' + E.Message, mtError, [mbOK], 0);
     end;
   finally
     sp.Free;
@@ -95,7 +95,7 @@ var
   sp: TFDStoredProc;
 begin
   if FDataModule.spType.IsEmpty then Exit;
-  if MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ "' +
+  if MessageDlg('Удалить тип контакта "' +
       FDataModule.spType.FieldByName('Name').AsString +
       '"?', mtConfirmation,
     [mbYes, mbNo], 0) <> mrYes then Exit;
@@ -112,7 +112,7 @@ begin
       FDataModule.spType.Refresh;
     except
       on E: Exception do
-        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ: ' + E.Message, mtError, [mbOK], 0);
+        MessageDlg('Ошибка удаления типа: ' + E.Message, mtError, [mbOK], 0);
     end;
   finally
     sp.Free;
@@ -144,7 +144,7 @@ var
 begin
   if Trim(leTypeName.Text) = '' then
   begin
-    MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', mtWarning, [mbOK], 0);
+    MessageDlg('Введите название типа контакта', mtWarning, [mbOK], 0);
     Exit;
   end;
 
@@ -166,11 +166,11 @@ begin
     except
       on E: EIBNativeException do begin
         if E.Message.Contains('_UNIQUE') then
-           errmsg := 'пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!'#13#10#13#10;
-        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: ' + errmsg + E.Message, mtError, [mbOK], 0);
+           errmsg := 'Тип с таким именем уже существует!'#13#10#13#10;
+        MessageDlg('Ошибка сохранения типа контакта: ' + errmsg + E.Message, mtError, [mbOK], 0);
       end;
       on E: Exception do
-        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: ' + E.Message, mtError, [mbOK], 0);
+        MessageDlg('Ошибка сохранения типа контакта: ' + E.Message, mtError, [mbOK], 0);
     end;
   finally
     sp.Free;
@@ -195,13 +195,13 @@ end;
 procedure TfrmTypes.FormShow(Sender: TObject);
 begin
   if not Assigned(FDataModule) then
-    raise Exception.Create('TfrmTypes: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ DataModule пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ');
+    raise Exception.Create('TfrmTypes: свойство DataModule не назначен перед открытием');
 
   try
     FDataModule.spType.Open;
   except
     on E: Exception do
-        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ: ' + E.Message, mtError, [mbOK], 0);
+        MessageDlg('Ошибка получения данных: ' + E.Message, mtError, [mbOK], 0);
   end;
 end;
 
