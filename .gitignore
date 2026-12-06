@@ -83,3 +83,5 @@ __recovery/
 *.delphilsp.json
 config.ini
 *log.txt
+*.log
+*.fdb

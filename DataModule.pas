@@ -40,11 +40,11 @@ implementation
 
 
 procedure Tdm.DataModuleCreate(Sender: TObject);
-var
-  params: TFDConnectionDefParams;
 begin
   IniPath := ExtractFilePath(ParamStr(0)) + 'config.ini';
   FDConnection.Params.Values['CharacterSet'] := 'WIN1251';
+  spPerson.FetchOptions.Mode := fmOnDemand;
+  spPerson.FetchOptions.RowsetSize := 50;
 end;
 
 procedure Tdm.dsPersonDataChange(Sender: TObject; Field: TField);

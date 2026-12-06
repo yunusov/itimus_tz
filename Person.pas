@@ -113,7 +113,7 @@ end;
 procedure TfrmPerson.leAgeKeyPress(Sender: TObject; var Key: Char);
 begin
   if not CharInSet(Key, ['0'..'9', #8, #27]) then
-    Key := #0;
+    if Length(Trim(leAge.Text)) >= 3 then Key := #0;
 end;
 
 procedure TfrmPerson.N1Click(Sender: TObject);

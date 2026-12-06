@@ -109,6 +109,7 @@ object frmPerson: TfrmPerson
         EditLabel.Width = 87
         EditLabel.Height = 15
         EditLabel.Caption = #1042#1086#1079#1088#1072#1089#1090' ('#1087#1086#1080#1089#1082')'
+        MaxLength = 3
         ParentShowHint = False
         ShowHint = True
         TabOrder = 4
