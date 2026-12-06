@@ -34,7 +34,7 @@ object dm: Tdm
     Top = 240
   end
   object spPerson: TFDStoredProc
-    BeforePost = spPersonBeforePost
+    BeforeOpen = spPersonBeforeOpen
     Connection = FDConnection
     StoredProcName = 'SP_GET_PERSONS'
     Left = 64
@@ -53,9 +53,15 @@ object dm: Tdm
         ParamType = ptInput
       end
       item
-        Name = 'P_FIO'
+        Name = 'P_NAME'
         DataType = ftString
         ParamType = ptInput
+      end
+      item
+        Name = 'P_SURNAME'
+      end
+      item
+        Name = 'P_SECOND_NAME'
       end
       item
         Name = 'P_CONTACT_DATA'

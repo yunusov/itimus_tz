@@ -23,9 +23,9 @@ type
     procedure dsPersonDataChange(Sender: TObject; Field: TField);
     procedure FDConnectionAfterConnect(Sender: TObject);
     procedure DataModuleCreate(Sender: TObject);
-    procedure spPersonBeforePost(DataSet: TDataSet);
     procedure spTypeBeforeOpen(DataSet: TDataSet);
     procedure spContactBeforeOpen(DataSet: TDataSet);
+    procedure spPersonBeforeOpen(DataSet: TDataSet);
   private
     { Private declarations }
   public
@@ -40,8 +40,11 @@ implementation
 
 
 procedure Tdm.DataModuleCreate(Sender: TObject);
+var
+  params: TFDConnectionDefParams;
 begin
   IniPath := ExtractFilePath(ParamStr(0)) + 'config.ini';
+  FDConnection.Params.Values['CharacterSet'] := 'WIN1251';
 end;
 
 procedure Tdm.dsPersonDataChange(Sender: TObject; Field: TField);
@@ -86,7 +89,7 @@ begin
         q.Params[i].AsString,
         Integer(q.Params[i].DataType)
       ]);
-    s := s + #13#10 + #13#10;
+    s := s + #13#10 + '=== QUERY CLOSE ===' + #13#10 + #13#10;
 
     TFile.AppendAllText(LogPath, s, TEncoding.UTF8);
   end;
@@ -97,7 +100,7 @@ begin
   logDataSet(DataSet);
 end;
 
-procedure Tdm.spPersonBeforePost(DataSet: TDataSet);
+procedure Tdm.spPersonBeforeOpen(DataSet: TDataSet);
 begin
   logDataSet(DataSet);
 end;

@@ -2,11 +2,11 @@ object frmPerson: TfrmPerson
   Left = 1008
   Top = 582
   Caption = #1057#1087#1088#1072#1074#1086#1095#1085#1080#1082' '#1082#1086#1085#1090#1072#1082#1090#1086#1074
-  ClientHeight = 606
+  ClientHeight = 643
   ClientWidth = 1067
   Color = clBtnFace
-  Constraints.MinHeight = 665
-  Constraints.MinWidth = 840
+  Constraints.MinHeight = 672
+  Constraints.MinWidth = 1067
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -12
@@ -20,22 +20,22 @@ object frmPerson: TfrmPerson
   object Splitter1: TSplitter
     Left = 281
     Top = 0
-    Height = 606
+    Height = 643
     ExplicitLeft = 250
+    ExplicitHeight = 606
   end
   object Panel2: TPanel
     Left = 883
     Top = 0
     Width = 184
-    Height = 606
+    Height = 643
     Align = alRight
     TabOrder = 0
-    ExplicitLeft = 640
     object GroupBox1: TGroupBox
       Left = 1
       Top = 1
       Width = 182
-      Height = 424
+      Height = 488
       Align = alTop
       Caption = #1055#1077#1088#1089#1086#1085#1072
       TabOrder = 0
@@ -166,12 +166,54 @@ object frmPerson: TfrmPerson
         TabOrder = 9
         OnClick = bSearchClick
       end
+      object bEditPerson: TButton
+        Left = 9
+        Top = 419
+        Width = 75
+        Height = 25
+        Hint = #1056#1077#1076#1072#1082#1090#1080#1088#1086#1074#1072#1090#1100' '#1076#1072#1085#1085#1099#1077' '#1095#1077#1083#1086#1074#1077#1082#1072
+        Caption = #1056#1077#1076#1072#1082#1090'.'
+        TabOrder = 10
+        OnClick = bEditPersonClick
+      end
+      object bSavePerson: TButton
+        Left = 90
+        Top = 419
+        Width = 33
+        Height = 25
+        Hint = #1057#1086#1093#1088#1072#1085#1080#1090#1100' '#1080#1079#1084#1077#1085#1077#1085#1080#1103
+        Caption = 'V'
+        TabOrder = 11
+        Visible = False
+        OnClick = bSavePersonClick
+      end
+      object bCancelPerson: TButton
+        Left = 129
+        Top = 419
+        Width = 36
+        Height = 25
+        Hint = #1054#1090#1084#1077#1085#1072' '#1088#1077#1076#1072#1082#1090#1080#1088#1086#1074#1072#1085#1080#1103
+        Caption = #1061
+        TabOrder = 12
+        Visible = False
+        OnClick = bCancelPersonClick
+      end
+      object bPersonRefresh: TButton
+        Left = 9
+        Top = 450
+        Width = 75
+        Height = 25
+        Hint = #1054#1073#1085#1086#1074#1080#1090#1100' '#1076#1072#1085#1085#1099#1077' '#1086' '#1083#1102#1076#1103#1093
+        Caption = #1054#1073#1085#1086#1074#1080#1090#1100
+        TabOrder = 13
+        OnClick = bPersonRefreshClick
+      end
     end
     object GroupBox2: TGroupBox
       Left = 1
-      Top = 425
+      Top = 489
       Width = 182
-      Height = 180
+      Height = 153
       Align = alClient
       Caption = #1050#1086#1085#1090#1072#1082#1090
       TabOrder = 1
@@ -204,13 +246,45 @@ object frmPerson: TfrmPerson
         TabOrder = 2
         OnClick = bDeleteConDataClick
       end
+      object bContactEdit: TButton
+        Left = 8
+        Top = 108
+        Width = 75
+        Height = 25
+        Hint = #1056#1077#1076#1072#1082#1090#1080#1088#1086#1074#1072#1090#1100' '#1082#1086#1085#1090#1072#1082#1090
+        Caption = #1056#1077#1076#1072#1082#1090'.'
+        TabOrder = 3
+        OnClick = bContactEditClick
+      end
+      object bSaveContact: TButton
+        Left = 89
+        Top = 108
+        Width = 33
+        Height = 25
+        Hint = #1057#1086#1093#1088#1072#1085#1080#1090#1100' '#1080#1079#1084#1077#1085#1077#1085#1080#1103' '#1082#1086#1085#1090#1072#1082#1090#1072
+        Caption = 'V'
+        TabOrder = 4
+        Visible = False
+        OnClick = bSaveContactClick
+      end
+      object bCancelEditContact: TButton
+        Left = 128
+        Top = 108
+        Width = 36
+        Height = 25
+        Hint = #1054#1090#1084#1077#1085#1072' '#1088#1077#1076#1072#1082#1090#1080#1088#1086#1074#1072#1085#1080#1103
+        Caption = #1061
+        TabOrder = 5
+        Visible = False
+        OnClick = bCancelEditContactClick
+      end
     end
   end
   object gPerson: TDBGrid
     Left = 284
     Top = 0
     Width = 599
-    Height = 606
+    Height = 643
     Align = alClient
     DataSource = dm.dsPerson
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgConfirmDelete, dgCancelOnExit, dgTitleClick, dgTitleHotTrack]
@@ -283,7 +357,7 @@ object frmPerson: TfrmPerson
     Left = 0
     Top = 0
     Width = 281
-    Height = 606
+    Height = 643
     Align = alLeft
     DataSource = dm.dsContact
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgConfirmDelete, dgCancelOnExit, dgTitleClick, dgTitleHotTrack]

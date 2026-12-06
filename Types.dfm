@@ -47,15 +47,65 @@ object frmTypes: TfrmTypes
       OnClick = bDeleteTypeClick
     end
     object leTypeName: TLabeledEdit
-      Left = 104
+      Left = 258
       Top = 20
-      Width = 121
+      Width = 119
       Height = 23
       EditLabel.Width = 85
       EditLabel.Height = 15
       EditLabel.Caption = #1053#1072#1079#1074#1072#1085#1080#1077' '#1090#1080#1087#1072'*'
       TabOrder = 2
       Text = ''
+    end
+    object bSaveType: TButton
+      Left = 172
+      Top = 10
+      Width = 32
+      Height = 25
+      Hint = #1057#1086#1093#1088#1072#1085#1080#1090#1100
+      Caption = 'V'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 3
+      Visible = False
+      OnClick = bSaveTypeClick
+    end
+    object bEditType: TButton
+      Left = 122
+      Top = 10
+      Width = 31
+      Height = 25
+      Hint = #1056#1077#1076#1072#1082#1090#1080#1088#1086#1074#1072#1090#1100
+      Caption = 'E'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 4
+      OnClick = bEditTypeClick
+    end
+    object bCancelEdit: TButton
+      Left = 212
+      Top = 10
+      Width = 32
+      Height = 25
+      Hint = #1054#1090#1084#1077#1085#1072
+      Caption = 'X'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 5
+      Visible = False
+      OnClick = bCancelEditClick
+    end
+    object bRefreshTypes: TButton
+      Left = 86
+      Top = 10
+      Width = 31
+      Height = 25
+      Hint = #1054#1073#1085#1086#1074#1080#1090#1100' '#1079#1072#1087#1080#1089#1080
+      Caption = 'R'
+      ParentShowHint = False
+      ShowHint = True
+      TabOrder = 6
+      OnClick = bRefreshTypesClick
     end
   end
   object gType: TDBGrid

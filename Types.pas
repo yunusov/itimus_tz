@@ -15,10 +15,18 @@ type
     gType: TDBGrid;
     bDeleteType: TButton;
     leTypeName: TLabeledEdit;
+    bSaveType: TButton;
+    bEditType: TButton;
+    bCancelEdit: TButton;
+    bRefreshTypes: TButton;
     procedure bAddTypeClick(Sender: TObject);
     procedure bDeleteTypeClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure bEditTypeClick(Sender: TObject);
+    procedure bCancelEditClick(Sender: TObject);
+    procedure bSaveTypeClick(Sender: TObject);
+    procedure bRefreshTypesClick(Sender: TObject);
   private
     { Private declarations }
     FDataModule: Tdm;
@@ -34,14 +42,17 @@ implementation
 
 {$R *.dfm}
 
+uses ThemeHelper;
+
 procedure TfrmTypes.bAddTypeClick(Sender: TObject);
 var
   sp: TFDStoredProc;
   errmsg: string;
+  newID: integer;
 begin
   if Trim(leTypeName.Text) = '' then
   begin
-    MessageDlg('Введите значение типа контакта', mtWarning, [mbOK], 0);
+    MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', mtWarning, [mbOK], 0);
     Exit;
   end;
 
@@ -54,20 +65,29 @@ begin
       FDataModule.logDataSet(sp);
 
       sp.ExecProc;
+      newID := sp.ParamByName('P_ID').AsInteger;
       FDataModule.spType.Close;
       FDataModule.spType.Open;
+      FDataModule.spType.Locate('ID', newID);
     except
       on E: EIBNativeException do begin
         if E.Message.Contains('_UNIQUE') then
-           errmsg := 'Тип с таким именем уже существует!'#13#10#13#10;
-        MessageDlg('Ошибка добавления типа контакта: ' + errmsg + E.Message, mtError, [mbOK], 0);
+           errmsg := 'пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!'#13#10#13#10;
+        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: ' + errmsg + E.Message, mtError, [mbOK], 0);
       end;
       on E: Exception do
-        MessageDlg('Ошибка добавления типа контакта: ' + E.Message, mtError, [mbOK], 0);
+        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: ' + E.Message, mtError, [mbOK], 0);
     end;
   finally
     sp.Free;
   end;
+end;
+
+procedure TfrmTypes.bCancelEditClick(Sender: TObject);
+begin
+  bSaveType.Visible := false;
+  bCancelEdit.Visible := false;
+  leTypeName.Text := '';
 end;
 
 procedure TfrmTypes.bDeleteTypeClick(Sender: TObject);
@@ -75,7 +95,7 @@ var
   sp: TFDStoredProc;
 begin
   if FDataModule.spType.IsEmpty then Exit;
-  if MessageDlg('Удалить тип контакта "' +
+  if MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ "' +
       FDataModule.spType.FieldByName('Name').AsString +
       '"?', mtConfirmation,
     [mbYes, mbNo], 0) <> mrYes then Exit;
@@ -92,7 +112,65 @@ begin
       FDataModule.spType.Refresh;
     except
       on E: Exception do
-        MessageDlg('Ошибка удаления типа: ' + E.Message, mtError, [mbOK], 0);
+        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ: ' + E.Message, mtError, [mbOK], 0);
+    end;
+  finally
+    sp.Free;
+  end;
+end;
+
+procedure TfrmTypes.bEditTypeClick(Sender: TObject);
+begin
+  bSaveType.Visible := true;
+  bCancelEdit.Visible := true;
+  leTypeName.Text := DataModule.spType.FieldByName('Name').AsString;
+end;
+
+procedure TfrmTypes.bRefreshTypesClick(Sender: TObject);
+var
+  type_id: integer;
+begin
+  type_id := DataModule.spType.FieldByName('ID').AsInteger;
+  FDataModule.spType.Close;
+  FDataModule.spType.Open;
+  FDataModule.spType.Locate('ID', type_id);
+end;
+
+procedure TfrmTypes.bSaveTypeClick(Sender: TObject);
+var
+  sp: TFDStoredProc;
+  errmsg: string;
+  type_id: integer;
+begin
+  if Trim(leTypeName.Text) = '' then
+  begin
+    MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ', mtWarning, [mbOK], 0);
+    Exit;
+  end;
+
+  sp := TFDStoredProc.Create(nil);
+  try
+    try
+      sp.Connection := FDataModule.FDConnection;
+      sp.StoredProcName := 'SP_UPD_TYPE';
+      type_id := DataModule.spType.FieldByName('ID').AsInteger;
+      sp.Params.Add('P_TYPE_ID', type_id);
+      sp.Params.Add('P_NAME', leTypeName.Text);
+      FDataModule.logDataSet(sp);
+
+      sp.ExecProc;
+      FDataModule.spType.Close;
+      FDataModule.spType.Open;
+      FDataModule.spType.Locate('ID', type_id);
+      bCancelEditClick(Sender);
+    except
+      on E: EIBNativeException do begin
+        if E.Message.Contains('_UNIQUE') then
+           errmsg := 'пїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ!'#13#10#13#10;
+        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: ' + errmsg + E.Message, mtError, [mbOK], 0);
+      end;
+      on E: Exception do
+        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ: ' + E.Message, mtError, [mbOK], 0);
     end;
   finally
     sp.Free;
@@ -117,13 +195,13 @@ end;
 procedure TfrmTypes.FormShow(Sender: TObject);
 begin
   if not Assigned(FDataModule) then
-    raise Exception.Create('TfrmTypes: свойство DataModule не назначен перед открытием');
+    raise Exception.Create('TfrmTypes: пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ DataModule пїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ');
 
   try
     FDataModule.spType.Open;
   except
     on E: Exception do
-        MessageDlg('Ошибка получения данных: ' + E.Message, mtError, [mbOK], 0);
+        MessageDlg('пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ: ' + E.Message, mtError, [mbOK], 0);
   end;
 end;
 

@@ -9,7 +9,10 @@ uses
   Person in 'Person.pas' {frmPerson: TfrmPerson},
   MainForm in 'MainForm.pas' {frmAuthorize: TfrmAuthorize},
   DataModule in 'DataModule.pas' {dm: TDataModule},
-  Types in 'Types.pas' {frmTypes};
+  Types in 'Types.pas' {frmTypes},
+  ThemeHelper in 'ThemeHelper.pas',
+  Vcl.Themes,
+  Vcl.Styles;
 
 {$R *.res}
 
@@ -27,6 +30,7 @@ begin
   dm := Tdm.Create(nil);
   try
     frmAuthorize := TfrmAuthorize.Create(nil);
+    TSystemThemeHelper.ApplyThemeToForm(frmAuthorize);
     try
       frmAuthorize.SetDataModule(dm);
 
@@ -51,6 +55,7 @@ begin
       if AuthOk then
       begin
         Application.CreateForm(TfrmPerson, frmPerson);
+        TSystemThemeHelper.ApplyThemeToForm(frmPerson);
         try
           frmPerson.SetDataModule(dm);
           frmPerson.ShowModal;
